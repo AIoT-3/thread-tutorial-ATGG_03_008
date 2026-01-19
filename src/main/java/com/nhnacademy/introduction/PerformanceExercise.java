@@ -23,6 +23,20 @@ public class PerformanceExercise {
         // 3. 모든 스레드에 대해 start()를 호출하여 실행을 시작하세요.
         // 4. 모든 스레드에 대해 join()을 호출하여 메인 스레드가 기다리게 하세요.
         // 참고: https://www.baeldung.com/java-start-thread
+        Thread t1 = new Thread(() -> runTask("Task 1"));
+        Thread t2 = new Thread(() -> runTask("Task 2"));
+        Thread t3 = new Thread(() -> runTask("Task 3"));
+
+        t1.start();
+        t2.start();
+        t3.start();
+        try{
+            t1.join();
+            t2.join();
+            t3.join();
+        }catch(InterruptedException e){
+            log.error("error",e);
+        }
 
         long end = System.currentTimeMillis();
         log.info("병렬 실행 총 소요 시간: {}ms", (end - start));

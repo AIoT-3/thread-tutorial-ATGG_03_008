@@ -18,7 +18,22 @@ public class VirtualThreadExercise {
         // 전체 작업이 완료되는 데 걸리는 총 시간을 측정하여 출력하세요.
         // 힌트: Executors.newVirtualThreadPerTaskExecutor()를 사용하면 편리합니다.
         // 참고: https://www.baeldung.com/java-21-virtual-threads
-        
-        log.info("가상 스레드 실습 준비 완료");
+        long startTime = System.currentTimeMillis();
+
+        try(var executor = Executors.newVirtualThreadPerTaskExecutor()){
+            for(int i = 0; i < 10000; i++){
+                int index = i;
+                executor.submit(() -> {
+                    try{
+                        Thread.sleep(1000);
+                    }catch(InterruptedException e){
+
+                    }
+                    log.info("Task {}번 실행 중", index);
+                });
+            }
+        }
+        long endTime = System.currentTimeMillis();
+        log.info("가상 스레드 실습 준비 완료 소요시간: {}", endTime-startTime);
     }
 }

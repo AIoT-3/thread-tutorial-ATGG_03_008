@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 public class VisibilityExercise {
     // TODO#3-3-1: 아래 flag 변수에 volatile을 추가하기 전과 후의 차이를 관찰하세요.
     // volatile이 없으면 메인 스레드에서 변경한 flag 값이 작업 스레드에 즉시 반영되지 않을 수 있습니다.
-    private static boolean flag = false;
+    private volatile static boolean flag = false;
 
     public static void main(String[] args) throws InterruptedException {
         Thread worker = new Thread(() -> {

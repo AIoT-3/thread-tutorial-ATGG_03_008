@@ -21,6 +21,10 @@ public class ObjectMutexExercise {
         public void lock() throws InterruptedException {
             synchronized (lockObject) {
                 // TODO: 락이 이미 걸려있는 동안(isLocked == true) wait()를 호출하여 대기하세요.
+                while(isLocked == true){
+                    lockObject.wait();
+                }
+                isLocked = true;
                 // 힌트: while 문을 사용하여 조건이 충족될 때까지 대기해야 합니다.
 
                 // TODO: 락을 획득했으므로 isLocked를 true로 설정하세요.
@@ -33,6 +37,9 @@ public class ObjectMutexExercise {
         public void unlock() {
             synchronized (lockObject) {
                 // TODO: 락을 해제(isLocked = false)하고 notify()를 호출하여 대기 중인 스레드를 깨우세요.
+
+                isLocked = false;
+                lockObject.notify();
             }
         }
 

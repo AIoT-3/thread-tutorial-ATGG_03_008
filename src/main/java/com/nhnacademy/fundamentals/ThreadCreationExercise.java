@@ -18,7 +18,8 @@ public class ThreadCreationExercise {
         // 이를 이용해 Thread 객체를 만들어 실행(start) 시키는 코드를 작성하세요.
         // 힌트: Thread thread = new Thread(new MyRunnable());
         // 참고: https://www.baeldung.com/java-runnable-vs-extending-thread
-
+        Thread thread = new Thread(new MyRunnable());
+        thread.start();
         log.info("메인 스레드 종료");
     }
 }
@@ -31,3 +32,10 @@ public class ThreadCreationExercise {
 //         // 로그 출력 등 작업 수행
 //     }
 // }
+@Slf4j
+    class MyRunnable implements Runnable{
+    @Override
+    public void run(){
+        log.info("방법 2 (익명 클래스): {} 스레드가 일을 합니다.", Thread.currentThread().getName());
+    }
+}

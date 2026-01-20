@@ -26,6 +26,7 @@ public class SimpleBlockingQueueExercise<T> {
         }
         queue.add(item);
         // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
+        log.info("queue size: {}", size());
         notifyAll(); 
     }
 
@@ -35,12 +36,16 @@ public class SimpleBlockingQueueExercise<T> {
         }
         T item = queue.poll();
         // 여기에 현재 큐 크기를 로그로 출력하는 코드를 추가하세요.
+        log.info("queue size: {}", size());
         notifyAll(); 
         return item;
     }
 
     // TODO#6-1: SimpleBlockingQueue의 현재 데이터 개수를 반환하는 size() 메소드를 추가하세요.
     // 참고: https://www.baeldung.com/java-blocking-queue
+    public synchronized int size(){
+        return queue.size();
+    }
 
     public static void main(String[] args) throws InterruptedException {
         SimpleBlockingQueueExercise<Integer> queue = new SimpleBlockingQueueExercise<>(2);

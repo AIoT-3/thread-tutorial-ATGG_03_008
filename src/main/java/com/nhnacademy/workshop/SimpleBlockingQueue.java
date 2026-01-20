@@ -40,7 +40,7 @@ public class SimpleBlockingQueue<T> {
     public synchronized T take() throws InterruptedException {
         // 바구니가 비었는지 확인합니다.
         while (queue.isEmpty()) {
-            log.info("바구니가 비었습니다. 물건이 들어올 때까지 기다립니다...");
+            log.info("할 일이 없습니다. 조금만 기다려주세요.");
             wait(); 
         }
         T item = queue.poll();

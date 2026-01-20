@@ -14,7 +14,7 @@ import java.util.concurrent.BlockingQueue;
 public class ProducerConsumerExercise {
     public static void main(String[] args) {
         // TODO#7-1-1: 크기가 5인 ArrayBlockingQueue를 생성하세요.
-        BlockingQueue<String> tray = null;
+        BlockingQueue<String> tray = new ArrayBlockingQueue(5);
 
         // 생산자 (요리사)
         Thread producer = new Thread(() -> {
@@ -22,7 +22,8 @@ public class ProducerConsumerExercise {
                 for (int i = 1; i <= 10; i++) {
                     String food = "Dish " + i;
                     // TODO#7-1-2: tray에 음식을 넣으세요. (큐가 가득 차면 대기해야 함)
-                    
+
+                    tray.put(food);
                     log.info("Producer: Cooked {}", food);
                     Thread.sleep(100);
                 }
@@ -37,7 +38,7 @@ public class ProducerConsumerExercise {
                 for (int i = 1; i <= 10; i++) {
                     // TODO#7-1-3: tray에서 음식을 꺼내세요. (큐가 비어있으면 대기해야 함)
                     String food = "";
-                    
+                    tray.take();
                     log.info("Consumer: Ate {}", food);
                     Thread.sleep(300);
                 }

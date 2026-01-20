@@ -20,8 +20,15 @@ public class SharedBufferExercise {
      * TODO#3-2-1: synchronized를 적용하고, 큐가 가득 찼을 때 wait()를 호출하도록 구현하세요.
      * 데이터를 넣은 후에는 notifyAll()을 호출해야 합니다.
      */
-    public void produce(int value) throws InterruptedException {
+    public synchronized void produce(int value) throws InterruptedException {
         // 여기에 코드를 작성하세요.
+        while(queue.size() == CAPACITY){
+            log.info("데이터가 가득 찼습니다.");
+            wait();
+        }
+        queue.offer(value);
+        log.info("생산됨: {}", value);
+        notifyAll();
     }
 
     /**
@@ -29,9 +36,16 @@ public class SharedBufferExercise {
      * TODO#3-2-2: synchronized를 적용하고, 큐가 비어있을 때 wait()를 호출하도록 구현하세요.
      * 데이터를 꺼낸 후에는 notifyAll()을 호출해야 합니다.
      */
-    public int consume() throws InterruptedException {
+    public synchronized int consume() throws InterruptedException {
         // 여기에 코드를 작성하세요.
-        return 0;
+        while(queue.isEmpty()){
+            log.info("데이터가 없습니다.");
+            wait();
+        }
+        int value = queue.poll();
+        log.info("소비됨: {}", value);
+        notifyAll();
+        return value;
     }
 
     public static void main(String[] args) {

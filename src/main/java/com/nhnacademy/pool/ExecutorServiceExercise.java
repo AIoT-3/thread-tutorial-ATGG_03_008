@@ -19,6 +19,19 @@ public class ExecutorServiceExercise {
         // 각 작업은 약 100ms 정도 대기(Thread.sleep)한 뒤, 자신의 스레드 이름을 로그로 남깁니다.
         // 모든 작업이 끝난 후에는 스레드 풀을 shutdown() 해야 합니다.
         // 참고: https://www.baeldung.com/java-executors-types
+        ExecutorService ex = Executors.newCachedThreadPool();
+        for(int i = 0; i < 10; i++){
+            int id = i;
+            ex.execute(() -> {
+                log.info("작업 {} 번을 {} 가 처리하고 있습니다.", id, Thread.currentThread().getName());
+                try{
+                    Thread.sleep(100);
+                }catch(InterruptedException e){
+                    Thread.currentThread().interrupt();
+                }
+            });
+        }
+        ex.shutdown();
         
         log.info("모든 작업이 등록되었습니다.");
     }

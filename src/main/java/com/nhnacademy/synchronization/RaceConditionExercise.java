@@ -17,8 +17,17 @@ public class RaceConditionExercise {
         // TODO#3-1: 이 메소드에 적절한 동기화(synchronized) 처리를 하여 
         // 여러 스레드가 동시에 호출해도 데이터가 유실되지 않도록 하세요.
         // 참고: https://www.baeldung.com/java-synchronized
-        counter++;
+        synchronized(this){
+            counter++;
+        }
     }
+//    public synchronized void increment() {
+//        // TODO#3-1: 이 메소드에 적절한 동기화(synchronized) 처리를 하여
+//        // 여러 스레드가 동시에 호출해도 데이터가 유실되지 않도록 하세요.
+//        // 참고: https://www.baeldung.com/java-synchronized
+//            counter++;
+//
+//    }
 
     public int getCounter() {
         return counter;

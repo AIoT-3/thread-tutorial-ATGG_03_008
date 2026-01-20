@@ -11,46 +11,62 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class DeadlockExample {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         // 두 개의 공유 자원 (예: 젓가락 A와 젓가락 B)
         Object resourceA = new Object();
         Object resourceB = new Object();
 
         // 철학자 1: A를 먼저 집고, 그다음에 B를 집으려 함
         Thread t1 = new Thread(() -> {
-            synchronized (resourceA) {
-                log.info("철학자 1: 젓가락 A를 집었습니다.");
-                try { 
-                    // 상대방이 다른 젓가락을 집을 시간을 줍니다.
-                    Thread.sleep(100); 
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+
+                synchronized(resourceA) {
+                    log.info("철학자 1: 젓가락 A를 집었습니다.");
+                    try {
+                        // 상대방이 다른 젓가락을 집을 시간을 줍니다.
+                        Thread.sleep(100);
+                        resourceA.wait();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+
+                    log.info("철학자 1: 젓가락 B를 기다리는 중...");
+                    synchronized (resourceB) {
+                        log.info("철학자 1: 젓가락 A, B 모두 집어 식사를 합니다.");
+                    }
                 }
-                log.info("철학자 1: 젓가락 B를 기다리는 중...");
-                synchronized (resourceB) {
-                    log.info("철학자 1: 젓가락 A, B 모두 집어 식사를 합니다.");
-                }
-            }
         });
 
         // 철학자 2: B를 먼저 집고, 그다음에 A를 집으려 함 (t1과 반대 순서)
         Thread t2 = new Thread(() -> {
-            synchronized (resourceB) {
-                log.info("철학자 2: 젓가락 B를 집었습니다.");
-                try { 
-                    Thread.sleep(100); 
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+
+                synchronized (resourceB) {
+                    log.info("철학자 2: 젓가락 B를 집었습니다.");
+                    try {
+                        Thread.sleep(100);
+                        resourceB.wait();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                    log.info("철학자 2: 젓가락 A를 기다리는 중...");
+                    synchronized (resourceA) {
+                        log.info("철학자 2: 젓가락 A, B 모두 집어 식사를 합니다.");
+                    }
                 }
-                log.info("철학자 2: 젓가락 A를 기다리는 중...");
-                synchronized (resourceA) {
-                    log.info("철학자 2: 젓가락 A, B 모두 집어 식사를 합니다.");
-                }
-            }
+
+
         });
 
         log.info("데드락 실험을 시작합니다. 프로그램이 멈출 것입니다.");
         t1.start();
         t2.start();
+        synchronized(resourceA){
+            Thread.sleep(1000);
+            resourceA.notify();
+        }
+        synchronized(resourceB){
+            Thread.sleep(3000);
+            resourceB.notify();
+        }
+
     }
 }

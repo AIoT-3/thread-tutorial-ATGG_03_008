@@ -24,7 +24,7 @@ public class ExecutorServiceExample {
                 log.info("작업 {} 번을 {} 가 처리하고 있습니다.", taskId, Thread.currentThread().getName());
                 try {
                     // 일하는 데 시간이 걸린다고 가정합니다.
-                    Thread.sleep(500);
+                    Thread.sleep(2000);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }

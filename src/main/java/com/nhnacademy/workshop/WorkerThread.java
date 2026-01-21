@@ -48,7 +48,7 @@ public class WorkerThread extends Thread {
         queue.put(() -> log.info("--- [작업] 창문 닦기 ---"));
 
         // 잠시 지켜보다가 일꾼을 퇴근시킵니다.
-        Thread.sleep(500);
+        Thread.sleep(100);
         worker.interrupt();
     }
 }

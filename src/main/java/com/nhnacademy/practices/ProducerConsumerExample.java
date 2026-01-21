@@ -15,12 +15,12 @@ import java.util.concurrent.BlockingQueue;
 public class ProducerConsumerExample {
     public static void main(String[] args) {
         // 최대 5개의 음식을 담을 수 있는 접시(바구니)
-        BlockingQueue<String> tray = new ArrayBlockingQueue<>(5);
+        BlockingQueue<String> tray = new ArrayBlockingQueue<>(20);
 
         // 생산자 (요리사) 스레드
         Thread producer = new Thread(() -> {
             try {
-                for (int i = 1; i <= 10; i++) {
+                for (int i = 1; i <= 100; i++) {
                     String food = "맛있는 요리 " + i;
                     // 접시에 음식을 놓습니다. (자리가 없으면 대기)
                     tray.put(food);
@@ -34,13 +34,27 @@ public class ProducerConsumerExample {
         });
 
         // 소비자 (웨이터) 스레드
-        Thread consumer = new Thread(() -> {
+        Thread consumer1 = new Thread(() -> {
             try {
-                for (int i = 1; i <= 10; i++) {
+                for (int i = 1; i <= 50; i++) {
                     // 접시에서 음식을 가져갑니다. (비어 있으면 대기)
                     String food = tray.take();
-                    log.info("[웨이터] {} 를 서빙합니다. (접시 잔여: {})", food, tray.size());
-                    Thread.sleep(500); // 서빙하는 시간 (요리보다 오래 걸림)
+                    log.info("[웨이터1] {} 를 서빙합니다. (접시 잔여: {})", food, tray.size());
+                    Thread.sleep(410); // 서빙하는 시간 (요리보다 오래 걸림)
+                }
+            } catch (InterruptedException e) {
+                log.error("서빙 중단", e);
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        Thread consumer2 = new Thread(() -> {
+            try {
+                for (int i = 1; i <= 50; i++) {
+                    // 접시에서 음식을 가져갑니다. (비어 있으면 대기)
+                    String food = tray.take();
+                    log.info("[웨이터2] {} 를 서빙합니다. (접시 잔여: {})", food, tray.size());
+                    Thread.sleep(410); // 서빙하는 시간 (요리보다 오래 걸림)
                 }
             } catch (InterruptedException e) {
                 log.error("서빙 중단", e);
@@ -49,6 +63,7 @@ public class ProducerConsumerExample {
         });
 
         producer.start();
-        consumer.start();
+        consumer1.start();
+        consumer2.start();
     }
 }

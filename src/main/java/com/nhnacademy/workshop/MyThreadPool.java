@@ -55,7 +55,9 @@ public class MyThreadPool {
         
         // 3개의 일을 맡깁니다.
         pool.execute(() -> log.info("--- [업무] A 구역 청소 ---"));
+        Thread.sleep(110);
         pool.execute(() -> log.info("--- [업무] B 구역 청소 ---"));
+        Thread.sleep(110);
         pool.execute(() -> log.info("--- [업무] C 구역 청소 ---"));
 
         // 잠시 후 업체를 폐업합니다.
